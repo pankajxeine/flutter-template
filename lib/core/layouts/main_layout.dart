@@ -56,6 +56,7 @@ class MainLayout extends StatelessWidget {
     } else {
       return null;
     }
+    return null;
   }
 
   Widget? _tabletBuilder() {
@@ -70,5 +71,6 @@ class MainLayout extends StatelessWidget {
     } else {
       return null;
     }
+    return null;
   }
 }

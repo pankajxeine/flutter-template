@@ -33,7 +33,7 @@ class ProfileConstants {
     return _config == _Config.testConstants;
   }
 
-  static get api {
+  static dynamic get api {
     return _config![_Config.api];
   }
 }
@@ -45,5 +45,7 @@ class _Config {
 
   static Map<String, dynamic> testConstants = {api: "mock"};
 
-  static Map<String, dynamic> prodConstants = {api: "https://dhw-api.onrender.com/api"};
+  static Map<String, dynamic> prodConstants = {
+    api: "https://dhw-api.onrender.com/api",
+  };
 }

@@ -19,9 +19,9 @@ class _ClassRoomView extends StatefulWidget {
 
 class _ClassRoomViewState extends State<_ClassRoomView> {
   final TextEditingController _searchCtrl = TextEditingController();
-  String _gradeFilter = 'All';
-  int _sortColumn = 0;
-  bool _sortAsc = true;
+  final String _gradeFilter = 'All';
+  final int _sortColumn = 0;
+  final bool _sortAsc = true;
 
   final List<ClassRoom> _rooms = [
     ClassRoom(

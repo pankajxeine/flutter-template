@@ -3,6 +3,7 @@ import 'package:shadcn_flutter/shadcn_flutter.dart';
 
 import '/core/layouts/main_layout.dart';
 import '/core/layouts/widgets/page_header.dart';
+import '/core/layouts/responsive.dart';
 import 'blocs/academic/academic_cubit.dart';
 
 class AcademicScreen extends StatelessWidget {
@@ -139,17 +140,17 @@ class _AcademicViewState extends State<_AcademicView> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const PageHeader(
-              title: 'Academic Command Center',
-              subTitle:
-                  'Monitor classes, classroom readiness, syllabus progress, timetable and resources in one place.',
-            ),
-            const Gap(12),
             Expanded(
               child: SingleChildScrollView(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    const PageHeader(
+                      title: 'Academic Command Center',
+                      subTitle:
+                          'Monitor classes, classroom readiness, syllabus progress, timetable and resources in one place.',
+                    ),
+                    const Gap(12),
                     _statsSection(context),
                     const Gap(14),
                     _contentSection(context),
@@ -197,8 +198,9 @@ class _AcademicViewState extends State<_AcademicView> {
 
   Widget _statTile(_AcademicStat stat, {required bool compact}) {
     return Card(
+      borderColor: Colors.gray.withValues(alpha: 0.2),
       child: Padding(
-        padding: EdgeInsets.all(compact ? 10 : 12),
+        padding: EdgeInsets.all(compact ? 6 : 8),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -207,17 +209,17 @@ class _AcademicViewState extends State<_AcademicView> {
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(
-                  child: Text(
-                    stat.title,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: compact ? 14 : 15,
-                      fontWeight: FontWeight.w700,
-                    ),
+                const Gap(4),
+                Text(
+                  stat.title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: compact ? 14 : 15,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
+                const Gap(4),
                 Text(
                   stat.value,
                   style: TextStyle(
@@ -232,28 +234,54 @@ class _AcademicViewState extends State<_AcademicView> {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(fontSize: 12, color: Colors.gray),
                 ),
-                // const VerticalDivider(),
+                const Gap(4),
+                if (ResponsiveBuilder.isMobile(context))
+                  Row(
+                    spacing: 4,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      OutlineButton(
+                        density: ButtonDensity.normal,
+                        shape: ButtonShape.circle,
+                        onPressed: () {},
+                        child: const Icon(Icons.add, size: 14),
+                      ),
+                      const Gap(2),
+                      OutlineButton(
+                        density: ButtonDensity.normal,
+                        shape: ButtonShape.circle,
+                        onPressed: () {},
+                        child: const Icon(LucideIcons.externalLink, size: 14),
+                      ),
+                    ],
+                  ),
               ],
             ),
-            VerticalDivider(),
-            Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                OutlineButton(
-                  density: ButtonDensity.normal,
-                  shape: ButtonShape.circle,
-                  onPressed: () {},
-                  child: const Icon(Icons.add, size: 14),
-                ),
-                const Gap(6),
-                OutlineButton(
-                  density: ButtonDensity.normal,
-                  shape: ButtonShape.circle,
-                  onPressed: () {},
-                  child: const Icon(LucideIcons.externalLink, size: 14),
-                ),
-              ],
-            ),
+            if (!ResponsiveBuilder.isMobile(context))
+              Row(
+                children: [
+                  VerticalDivider(),
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      OutlineButton(
+                        density: ButtonDensity.normal,
+                        shape: ButtonShape.circle,
+                        onPressed: () {},
+                        child: const Icon(Icons.add, size: 14),
+                      ),
+                      const Gap(6),
+                      OutlineButton(
+                        density: ButtonDensity.normal,
+                        shape: ButtonShape.circle,
+                        onPressed: () {},
+                        child: const Icon(LucideIcons.externalLink, size: 14),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
           ],
         ),
       ),

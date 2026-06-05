@@ -32,14 +32,14 @@ class _HomeDashboardBody extends StatefulWidget {
 }
 
 class _HomeDashboardBodyState extends State<_HomeDashboardBody> {
-  String _studentMonth = 'All Months';
-  String _studentYear = 'All Years';
-  String _studentSection = 'All Sections';
-  String _studentCourse = 'All Courses';
+  final String _studentMonth = 'All Months';
+  final String _studentYear = 'All Years';
+  final String _studentSection = 'All Sections';
+  final String _studentCourse = 'All Courses';
 
-  String _examYear = '2026';
-  String _examSection = 'A';
-  String _examCourse = 'Science';
+  final String _examYear = '2026';
+  final String _examSection = 'A';
+  final String _examCourse = 'Science';
 
   DateTime? _selectedDay;
   Set<String> _selectedStudentRows = <String>{};

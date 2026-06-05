@@ -4,17 +4,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shadcn_flutter/shadcn_flutter.dart';
 
 import 'package:flutter_form_builder/flutter_form_builder.dart';
-import 'package:form_builder_validators/form_builder_validators.dart';
 
-import 'package:go_router/go_router.dart';
 import 'package:shadcn_flutter/shadcn_flutter_extension.dart';
 
 // i10n
 import '../../i10n/i10n.dart';
 
 // core
-import '/core/widgets/responsive_form_widget.dart';
-import '/core/widgets//submit_button_widget.dart';
 
 // constants
 import '/constants/app_constants.dart';

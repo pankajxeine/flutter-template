@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart' as material;
 import 'package:shadcn_flutter/shadcn_flutter.dart';
 
 class HeaderTrailingSheet extends StatelessWidget {
@@ -22,7 +23,10 @@ class HeaderTrailingSheet extends StatelessWidget {
         builder: (context) {
           // Ensure a fresh subtree for each sheet open so disposed scroll
           // positions/controllers from prior overlays are not reused.
-          return KeyedSubtree(key: UniqueKey(), child: body);
+          return material.Material(
+            type: material.MaterialType.transparency,
+            child: KeyedSubtree(key: UniqueKey(), child: body),
+          );
         },
         // Slide in from the end (right on LTR).
         position: position,

@@ -43,7 +43,6 @@ class DesktopView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final state = context.watch<NavigationCubit>().state;
-    debugPrint('*****isExpanded*********: ${state.isExpanded}');
     return Scaffold(
       showLoadingSparks: true,
       child: OutlinedContainer(
@@ -75,7 +74,10 @@ class DesktopView extends StatelessWidget {
                               ),
                             )
                           : HeaderTrailingSheet(
-                              body: AppSidebarNavigation(expanded: true),
+                              body: BlocProvider.value(
+                                value: context.read<NavigationCubit>(),
+                                child: AppSidebarNavigation(expanded: true),
+                              ),
                               icon: Icon(Icons.menu, size: 18),
                             ),
                     ],
@@ -101,19 +103,28 @@ class DesktopView extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           HeaderTrailingSheet(
-            body: AppSidebarNavigation(expanded: true),
+            body: BlocProvider.value(
+              value: context.read<NavigationCubit>(),
+              child: AppSidebarNavigation(expanded: true),
+            ),
             icon: Icon(Icons.more_vert, size: 18),
             position: OverlayPosition.end,
           ),
           const Gap(16),
           HeaderTrailingSheet(
-            body: AppSidebarNavigation(expanded: true),
+            body: BlocProvider.value(
+              value: context.read<NavigationCubit>(),
+              child: AppSidebarNavigation(expanded: true),
+            ),
             icon: Icon(Icons.settings, size: 18),
             position: OverlayPosition.end,
           ),
           const Gap(16),
           HeaderTrailingSheet(
-            body: AppSidebarNavigation(expanded: true),
+            body: BlocProvider.value(
+              value: context.read<NavigationCubit>(),
+              child: AppSidebarNavigation(expanded: true),
+            ),
             icon: Icon(Icons.notifications, size: 18),
             position: OverlayPosition.end,
           ),

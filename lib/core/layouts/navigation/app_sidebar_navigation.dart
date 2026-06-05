@@ -9,10 +9,7 @@ class AppSidebarNavigation extends StatelessWidget {
   final bool? expanded;
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => NavigationCubit(),
-      child: _NavigationView(expanded: expanded ?? false),
-    );
+    return _NavigationView(expanded: expanded ?? false);
   }
 }
 
@@ -58,9 +55,6 @@ class _NavigationView extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    debugPrint(
-      "Sidebar is Expanded: $expanded ${context.watch<NavigationCubit>().state.selectedNav} ${context.watch<NavigationCubit>().state.isExpanded} ",
-    );
     return NavigationRail(
       backgroundColor: theme.colorScheme.accent.withValues(alpha: 0.4),
       // Expand/collapse behavior is handled by the `expanded` boolean.

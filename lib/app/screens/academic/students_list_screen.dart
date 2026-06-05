@@ -207,7 +207,9 @@ class _StudentsListViewState extends State<_StudentsListView> {
             ? 3
             : width >= 700
             ? 3
-            : 2;
+            : width >= 400
+            ? 2
+            : 1;
         final itemWidth =
             (width - ((crossAxisCount - 1) * 10)) / crossAxisCount;
 
