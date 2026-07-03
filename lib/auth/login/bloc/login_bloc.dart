@@ -3,8 +3,11 @@ import 'dart:async';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '/core/config/app_logger.dart';
+import '/core/config/environment.dart';
 import '/core/config/local_storage.dart';
 import '/core/app_api_exception.dart';
+import '/modules/auth/model/login_request.dart';
+import '/modules/auth/service/auth_service.dart';
 
 import '/mock/login/mock_login_api.dart';
 // import 'package:flutter_bloc_advance/data/models/send_otp_request.dart';
@@ -55,16 +58,20 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
       if (event.username == "invalid") {
         throw BadRequestException("Invalid username");
       }
-      final token = await _api.authenticate(
-        username: event.username,
-        password: event.password,
-      );
-      await AppLocalStorage().save(StorageKeys.jwtToken.name, token.idToken);
+      final apiBaseUrl = ProfileConstants.api.toString();
+      final accessToken = apiBaseUrl == 'mock'
+          ? await _authenticateWithMock(event.username, event.password)
+          : await _authenticateWithRestApi(
+              apiBaseUrl,
+              event.username,
+              event.password,
+            );
+      await AppLocalStorage().save(StorageKeys.jwtToken.name, accessToken);
       await AppLocalStorage().save(StorageKeys.username.name, event.username);
       await AppLocalStorage().save(StorageKeys.roles.name, <String>[
         'ROLE_ADMIN',
       ]);
-      _log.debug("onSubmit save storage token: {}", [token.idToken]);
+      _log.debug("onSubmit save storage token: {}", [accessToken]);
       emit(
         LoginLoadedState(username: event.username, password: event.password),
       );
@@ -74,6 +81,26 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
         e.toString(),
       ]);
     }
+  }
+
+  Future<String> _authenticateWithMock(String username, String password) async {
+    final token = await _api.authenticate(
+      username: username,
+      password: password,
+    );
+    return token.idToken;
+  }
+
+  Future<String> _authenticateWithRestApi(
+    String baseUrl,
+    String username,
+    String password,
+  ) async {
+    final authService = AuthService(baseUrl: baseUrl);
+    final response = await authService.authlogin(
+      LoginRequest(username, password),
+    );
+    return response.accesstoken;
   }
 
   void _onChangeLoginMethod(ChangeLoginMethod event, Emitter<LoginState> emit) {

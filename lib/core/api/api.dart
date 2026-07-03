@@ -1,1 +1,1 @@
-export 'rest_api.dart';
+export '../../utils/rest_api.dart';

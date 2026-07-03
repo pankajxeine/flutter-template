@@ -1,8 +1,10 @@
 import 'package:shadcn_flutter/shadcn_flutter.dart';
+import '../../../core/config/environment.dart';
 import '../../../core/widgets/inline_day_calender_widget.dart';
 import '../../../core/layouts/main_layout.dart';
 import '../../../core/layouts/responsive.dart';
 import '../../../core/widgets/generic_table_widget.dart';
+import '../../../utils/rest_api.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -46,6 +48,7 @@ class _HomeDashboardBodyState extends State<_HomeDashboardBody> {
   // Set<String> _selectedExamRows = <String>{};
   bool _showStudentCheckbox = true;
   // bool _showExamCheckbox = true;
+  late final Future<JsonMap> _apiHealthFuture;
 
   final List<Map<String, String>> _students = const [
     {
@@ -84,6 +87,24 @@ class _HomeDashboardBodyState extends State<_HomeDashboardBody> {
       'course': 'Math',
     },
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    _apiHealthFuture = _loadApiHealth();
+  }
+
+  Future<JsonMap> _loadApiHealth() async {
+    final apiBaseUrl = ProfileConstants.api.toString();
+    if (apiBaseUrl == 'mock') {
+      return {
+        'status': 'ready',
+        'source': 'mock',
+        'endpoint': '/health',
+      };
+    }
+    return RestApi(baseUrl: apiBaseUrl).get<JsonMap>('/health');
+  }
 
   // final List<Map<String, String>> _examResults = const [
   //   {
@@ -137,14 +158,14 @@ class _HomeDashboardBodyState extends State<_HomeDashboardBody> {
                 if (compact) ...[
                   _heroCard(context),
                   const Gap(16),
-                  SimpleUseExample(),
+                  _apiHealthCard(context),
                 ] else
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Expanded(flex: 2, child: _heroCard(context)),
                       const Gap(16),
-                      Expanded(child: SimpleUseExample()),
+                      Expanded(child: _apiHealthCard(context)),
                     ],
                   ),
                 const Gap(16),
@@ -203,6 +224,64 @@ class _HomeDashboardBodyState extends State<_HomeDashboardBody> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [SimpleUseExample()],
+      ),
+    );
+  }
+
+  Widget _apiHealthCard(BuildContext context) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: FutureBuilder<JsonMap>(
+          future: _apiHealthFuture,
+          builder: (context, snapshot) {
+            final status = snapshot.data?['status']?.toString() ??
+                snapshot.data?['message']?.toString() ??
+                'loading';
+            final source = snapshot.data?['source']?.toString() ??
+                ProfileConstants.api.toString();
+
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const Icon(Icons.cloud_done, size: 18),
+                    const Gap(8),
+                    const Text(
+                      'API Status',
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const Spacer(),
+                    if (snapshot.connectionState == ConnectionState.waiting)
+                      Text(
+                        'Checking',
+                        style: TextStyle(fontSize: 12, color: Colors.gray),
+                      ),
+                  ],
+                ),
+                const Gap(12),
+                Text(
+                  snapshot.hasError ? 'Unavailable' : status,
+                  style: const TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const Gap(6),
+                Text(
+                  snapshot.hasError
+                      ? snapshot.error.toString()
+                      : 'RestApi GET /health via $source',
+                  style: TextStyle(fontSize: 12, color: Colors.gray),
+                ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }
